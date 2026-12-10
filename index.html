@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CJS/UNIR · Clínica Justiça Socioambiental · Núcleo Rondônia</title>
+  <meta name="description" content="Clínica Justiça Socioambiental da Universidade Federal de Rondônia, Núcleo Rondônia do Programa Mais Justiça Socioambiental na Amazônia Legal.">
+  <meta name="theme-color" content="#244E70">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/img/logo.png" type="image/png">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cabin-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Se o main.js não carregar em 3 s, a página volta ao modo sem animações.
+    setTimeout(function () { if (!window.__siteOk) document.documentElement.classList.remove('js'); }, 3000);
+  </script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <!-- Ícones usados na página (desenhados para este site) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-balanca" viewBox="0 0 24 24"><path d="M12 3.5V20M8 20h8M4.5 7h15"/><path d="M6.5 7 3.5 13.2a3 3 0 0 0 6 0L6.5 7Z"/><path d="m17.5 7-3 6.2a3 3 0 0 0 6 0l-3-6.2Z"/></symbol>
+    <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.2" r="2.6"/><path d="M15.6 14.3A4.7 4.7 0 0 1 21 18.8"/></symbol>
+    <symbol id="i-casas" viewBox="0 0 24 24"><path d="M2.5 11.5 8.5 6l6 5.5V20h-12v-8.5Z"/><path d="M6.5 20v-4.5h4V20"/><path d="M14.5 9.6 18 6.5l3.5 3.1V20h-7"/></symbol>
+    <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+    <symbol id="i-dados" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.2 8 6 8-6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16.5M8 7.5v.2M11.5 16.5v-6M11.5 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-seta-cima" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-seta-dir" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-externo" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-arvore" viewBox="0 0 24 24"><path d="M12 21v-5.5"/><path d="M12 3 6.5 10H9l-3.5 5.5h13L15 10h2.5L12 3Z"/></symbol>
+    <symbol id="i-predio" viewBox="0 0 24 24"><path d="M4 21V9.5l6-3V21M10 21V4l10 4v13M2 21h20M14 11h2.5M14 14h2.5M14 17h2.5M6.5 12h1M6.5 15h1M6.5 18h1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-aviso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.2"/></symbol>
+  </svg>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============================================================ CABEÇALHO -->
+  <header class="topo">
+    <div class="container topo__barra">
+      <a class="marca" href="#inicio">
+        <img class="marca__logo" src="assets/img/logo.png" alt="" width="48" height="48">
+        <span class="marca__texto">
+          <strong>CJS/UNIR</strong>
+          <span>Clínica Justiça Socioambiental · UNIR</span>
+        </span>
+      </a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
+        <svg class="icone" aria-hidden="true"><use href="#i-menu"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <ul role="list">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#casos">Casos</a></li>
+          <li><a href="#equipe">Participantes</a></li>
+          <li><a href="#atividades">Atividades</a></li>
+          <li><a href="#documentos">Documentos</a></li>
+          <li><a class="menu__contato" href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============================================================ INÍCIO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="container hero__grade">
+        <div class="hero__texto">
+          <p class="sobretitulo">UNIR · Núcleo Rondônia · Programa Mais Justiça Socioambiental na Amazônia Legal</p>
+          <h1 id="hero-titulo">Clínica Justiça Socioambiental (CJS)</h1>
+          <p class="hero__lead">Na Universidade Federal de Rondônia, reunimos ciência aplicada e diálogo entre instituições e comunidades para apoiar a mediação de conflitos fundiários e socioambientais.</p>
+          <div class="hero__acoes">
+            <a class="botao botao--primario" href="#casos">Conheça os casos <svg class="icone" aria-hidden="true"><use href="#i-seta-dir"/></svg></a>
+            <a class="botao botao--secundario" href="#equipe">Participantes</a>
+          </div>
+        </div>
+        <div class="hero__arte" aria-hidden="true">
+          <div class="hero__orbita"></div>
+          <img class="hero__logo" src="assets/img/logo.png" alt="" width="282" height="281">
+          <span class="hero__chip hero__chip--cidade"><svg class="icone"><use href="#i-predio"/></svg>Mediação</span>
+          <span class="hero__chip hero__chip--floresta"><svg class="icone"><use href="#i-arvore"/></svg>Território</span>
+        </div>
+      </div>
+      <div class="container">
+        <dl class="numeros">
+          <div><dt>áreas técnicas trabalhando juntas</dt><dd data-contar="4">4</dd></div>
+          <div><dt>pessoas na equipe do núcleo</dt><dd data-contar="14">14</dd></div>
+          <div><dt>lotes analisados em ações anteriores</dt><dd>≈ 1.000</dd></div>
+          <div><dt>clínicas ativas na rede da Amazônia Legal</dt><dd data-contar="5">5</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================================================ SOBRE -->
+    <section class="secao" id="sobre" aria-labelledby="quem-titulo">
+      <div class="container">
+        <div class="quem__grade">
+          <div class="quem__texto" data-revelar>
+            <p class="sobretitulo">Sobre</p>
+            <h2 id="quem-titulo">Universidade, território e diálogo público</h2>
+            <p>A <strong>Clínica Justiça Socioambiental (CJS)</strong> da <strong>Universidade Federal de Rondônia (UNIR)</strong> integra o Programa Mais Justiça Socioambiental na Amazônia Legal como Núcleo Rondônia.</p>
+            <p>A Clínica articula universidade, Poder Judiciário, instituições públicas e comunidades para produzir conhecimento técnico aplicado à mediação e à solução de conflitos fundiários e socioambientais.</p>
+            <p class="destaque-frase"><svg class="icone" aria-hidden="true"><use href="#i-escudo"/></svg><span>A equipe reúne evidências para subsidiar a mediação, a regularização fundiária e as decisões públicas.</span></p>
+          </div>
+          <div class="eixos" data-revelar>
+            <p class="eixos__titulo">Dimensões de atuação</p>
+            <ul class="eixos__lista" role="list">
+              <li class="eixo eixo--1"><span class="eixo__num">Jurídica</span>Análise processual, dominial e mediação</li>
+              <li class="eixo eixo--2"><span class="eixo__num">Social</span>Escuta territorial e articulação comunitária</li>
+              <li class="eixo eixo--3"><span class="eixo__num">Territorial</span>Diagnóstico fundiário, ocupacional e socioambiental</li>
+              <li class="eixo eixo--4"><span class="eixo__num">Cartográfica</span>Geoprocessamento e análise de sobreposições</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cartoes-tres">
+          <article class="cartao" data-revelar>
+            <p class="cartao__rotulo">A rede</p>
+            <h3>MultiverCidades</h3>
+            <p>A rede de clínicas MultiverCidades nasceu em 2023 no Programa de Pós-Graduação em Direito e Desenvolvimento na Amazônia da UFPA. Coordenada pela Profa. Dra. Luly Fischer, reúne clínicas multiprofissionais que apoiam os tribunais em conflitos fundiários e socioambientais na Amazônia Legal.</p>
+          </article>
+          <article class="cartao" data-revelar>
+            <p class="cartao__rotulo">O programa</p>
+            <h3>Mais Justiça Socioambiental</h3>
+            <p>É uma parceria entre a Secretaria Nacional de Acesso à Justiça do Ministério da Justiça e Segurança Pública, o Conselho Nacional de Justiça e a UFPA, com recursos do Fundo de Defesa de Direitos Difusos. O objetivo é instalar núcleos técnicos em universidades federais, para assessorar os tribunais.</p>
+          </article>
+          <article class="cartao" data-revelar>
+            <p class="cartao__rotulo">A base legal</p>
+            <h3>Resolução CNJ nº 510/2023</h3>
+            <p>Determina que os tribunais tenham comissões de soluções fundiárias para conflitos coletivos de terra, com visita técnica e mediação antes de despejos e reintegrações de posse. A norma permite que essas comissões contem com equipe multidisciplinar.</p>
+            <a class="link-externo" href="https://atos.cnj.jus.br/atos/detalhar/5172" target="_blank" rel="noopener">Ler a resolução no site do CNJ<svg class="icone" aria-hidden="true"><use href="#i-externo"/></svg><span class="visualmente-oculto"> (abre em nova aba)</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ COMO ATUAMOS -->
+    <section class="secao secao--escura" id="como-atuamos" aria-labelledby="como-titulo">
+      <div class="container">
+        <div class="cabeca" data-revelar>
+          <p class="sobretitulo">Como atuamos</p>
+          <h2 id="como-titulo">Quatro olhares sobre o mesmo território</h2>
+          <p class="cabeca__lead">Cada caso é lido por quatro áreas ao mesmo tempo. Juntas, elas mostram quem vive no lugar, o que dizem os documentos, como é o território e onde estão os limites.</p>
+        </div>
+
+        <ul class="areas" role="list">
+          <li class="area area--juridica" data-revelar>
+            <svg class="area__icone" aria-hidden="true"><use href="#i-balanca"/></svg>
+            <h3>Jurídica</h3>
+            <p>Analisa processos e documentação dominial para subsidiar a mediação de conflitos.</p>
+          </li>
+          <li class="area area--social" data-revelar>
+            <svg class="area__icone" aria-hidden="true"><use href="#i-pessoas"/></svg>
+            <h3>Social</h3>
+            <p>Realiza escuta territorial e analisa vulnerabilidades e formas de articulação comunitária.</p>
+          </li>
+          <li class="area area--territorial" data-revelar>
+            <svg class="area__icone" aria-hidden="true"><use href="#i-casas"/></svg>
+            <h3>Territorial</h3>
+            <p>Produz diagnósticos fundiários, ocupacionais e socioambientais.</p>
+          </li>
+          <li class="area area--cartografica" data-revelar>
+            <svg class="area__icone" aria-hidden="true"><use href="#i-mapa"/></svg>
+            <h3>Cartográfica</h3>
+            <p>Trabalha com geoprocessamento, aerofotogrametria e análise de sobreposições.</p>
+          </li>
+        </ul>
+        <p class="transversal" data-revelar><svg class="icone" aria-hidden="true"><use href="#i-dados"/></svg><span>A equipe combina documentos, dados públicos, levantamentos cartográficos e escuta territorial.</span></p>
+        <div class="fluxo" data-revelar>
+          <h3 class="fluxo__titulo">Da leitura processual à mediação</h3>
+          <ol class="fluxo__passos">
+            <li><span class="fluxo__num">1</span><strong>Leitura processual</strong><span>Processos judiciais e administrativos, matrículas e títulos.</span></li>
+            <li><span class="fluxo__num">2</span><strong>Reconstrução territorial</strong><span>SIGEF, INCRA, CAR, SPU, cartórios e bases públicas.</span></li>
+            <li><span class="fluxo__num">3</span><strong>Diagnóstico de campo</strong><span>Aerofotogrametria, GNSS, entrevistas e reconhecimento territorial.</span></li>
+            <li><span class="fluxo__num">4</span><strong>Análise integrada</strong><span>Leitura jurídica, territorial, social e ambiental.</span></li>
+            <li><span class="fluxo__num">5</span><strong>Mediação e soluções</strong><span>Subsídios técnicos ao Judiciário e alternativas institucionais.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CASOS -->
+    <section class="secao" id="casos" aria-labelledby="casos-titulo">
+      <div class="container">
+        <div class="cabeca" data-revelar>
+          <p class="sobretitulo">Mediação fundiária</p>
+          <h2 id="casos-titulo">Casos em acompanhamento</h2>
+          <p class="cabeca__lead">O portfólio de 2026 registra um caso ativo de mediação fundiária em Porto Velho.</p>
+        </div>
+        <div class="casos__grade">
+          <div class="casos__mapa" data-revelar>
+            <figure class="casos__figura">
+              <a class="ampliavel" href="assets/img/mapa-caso.png"><img src="assets/img/mapa-caso.png" alt="Imagem de satélite com perímetros de bases fundiárias e ambientais sobrepostos." width="646" height="488" loading="lazy"></a>
+              <figcaption>Sobreposições na área em análise. Fonte: portfólio da CJS/UNIR, p. 9. Selecione o mapa para ampliar.</figcaption>
+            </figure>
+            <details class="termo caso__areas">
+              <summary>Áreas espacializadas no estudo</summary>
+              <table class="areas-estudo">
+                <caption>Recortes apresentados no portfólio, p. 10</caption>
+                <thead><tr><th scope="col">Base</th><th scope="col">m²</th><th scope="col">ha</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">AV-08</th><td>15.204,47</td><td>1,5204</td></tr>
+                  <tr><th scope="row">AV-09</th><td>3.169.472,63</td><td>316,9473</td></tr>
+                  <tr><th scope="row">INCRA 1983</th><td>3.117.704,54</td><td>311,7705</td></tr>
+                  <tr><th scope="row">AV-08 + AV-09</th><td>3.184.677,10</td><td>318,4677</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+          <div class="casos__lista">
+            <article class="caso caso--cidade" data-caso="porto-velho" data-revelar>
+              <div class="caso__topo">
+                <span class="etiqueta etiqueta--cidade">Caso ativo no portfólio</span>
+                <span class="caso__complexidade">Complexidade muito alta</span>
+              </div>
+              <h3>Conflito fundiário em Porto Velho</h3>
+              <p class="caso__local"><svg class="icone" aria-hidden="true"><use href="#i-local"/></svg>Porto Velho (RO)</p>
+              <p class="caso__resumo">Ação de reintegração de posse com múltiplos ocupantes. O estudo compara registros e cadastros de naturezas jurídicas e cartográficas distintas.</p>
+              <h4 class="caso__subtitulo">Questões apontadas no estudo</h4>
+              <ul class="caso__itens">
+                <li>Divergências entre matrícula, INCRA, SIGEF e CAR.</li>
+                <li>Possível interesse patrimonial da União, sujeito a confirmação oficial.</li>
+                <li>APA Rio Madeira, áreas protegidas, servidão de linha de transmissão e risco hidrológico.</li>
+                <li>Ocupação coletiva e vulnerabilidades territoriais.</li>
+              </ul>
+              <ol class="progresso">
+                <li class="feito"><span>Análise cartográfica</span><small>apresentada no portfólio</small></li>
+                <li><span>Confirmação de interesse federal</span><small>depende de resposta da SPU ou do INCRA</small></li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ EQUIPE (PARTICIPANTES)
+         Para mudar alguém: edite o <li class="membro"> correspondente.
+         - data-area: juridica, social, territorial, cartografica (pode ter mais de uma)
+         - data-nivel: coordenacao, supervisao, residencia, apoio (define as cores)
+         - a foto fica em assets/img/equipe/, em 400 x 400 px
+         - o texto do perfil fica em <div class="membro__perfil"> e aparece na janela de detalhes -->
+    <section class="secao secao--areia" id="equipe" aria-labelledby="equipe-titulo">
+      <div class="container">
+        <div class="cabeca" data-revelar>
+          <p class="sobretitulo">Participantes</p>
+          <h2 id="equipe-titulo">Quem faz parte do núcleo</h2>
+          <p class="cabeca__lead">O organograma institucional de 2026 reúne 14 integrantes. Selecione uma pessoa para consultar sua função no núcleo.</p>
+        </div>
+
+        <div class="filtro" role="group" aria-label="Destacar integrantes por área" hidden>
+          <button type="button" class="filtro__botao" data-filtro="todas" aria-pressed="true">Todas as áreas</button>
+          <button type="button" class="filtro__botao" data-filtro="juridica" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-balanca"/></svg>Jurídica</button>
+          <button type="button" class="filtro__botao" data-filtro="social" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-pessoas"/></svg>Social</button>
+          <button type="button" class="filtro__botao" data-filtro="territorial" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-casas"/></svg>Territorial</button>
+          <button type="button" class="filtro__botao" data-filtro="cartografica" aria-pressed="false"><svg class="icone" aria-hidden="true"><use href="#i-mapa"/></svg>Cartográfica</button>
+        </div>
+        <p class="filtro__status visualmente-oculto" aria-live="polite"></p>
+
+        <div class="organograma" data-filtro="todas">
+          <div class="nivel nivel--coordenacao">
+            <p class="nivel__titulo">Coordenação</p>
+            <ul class="membros" role="list"><li class="membro" data-area="juridica" data-nivel="coordenacao">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/afonso-chagas.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Afonso Chagas</span><span class="membro__cargo">Coordenador e supervisor jurídico</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li></ul>
+          </div>
+          <div class="nivel nivel--areas">
+            <p class="nivel__titulo">Supervisão, pós-doutorado e residência</p>
+            <div class="colunas">
+              <section class="coluna coluna--juridica" aria-labelledby="col-juridica">
+  <h3 class="coluna__titulo" id="col-juridica"><svg class="icone" aria-hidden="true"><use href="#i-balanca"/></svg>Jurídica</h3>
+  <ul class="membros" role="list">
+    <li class="membro" data-area="juridica" data-nivel="supervisao">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/adriana-costa.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Adriana Costa</span><span class="membro__cargo">Pós-doutoranda da área jurídica</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+    <li class="membro" data-area="juridica" data-nivel="residencia">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/francisco-piaca.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Francisco Piaça</span><span class="membro__cargo">Residente jurídico</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+  </ul>
+</section>
+<section class="coluna coluna--social" aria-labelledby="col-social">
+  <h3 class="coluna__titulo" id="col-social"><svg class="icone" aria-hidden="true"><use href="#i-pessoas"/></svg>Social</h3>
+  <ul class="membros" role="list">
+    <li class="membro" data-area="social" data-nivel="supervisao">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/luciana-rica.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Luciana Rica</span><span class="membro__cargo">Supervisora social</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+    <li class="membro" data-area="social" data-nivel="residencia">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/amanda-michalski.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Amanda Michalski</span><span class="membro__cargo">Residente social</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+  </ul>
+</section>
+<section class="coluna coluna--territorial" aria-labelledby="col-territorial">
+  <h3 class="coluna__titulo" id="col-territorial"><svg class="icone" aria-hidden="true"><use href="#i-casas"/></svg>Territorial</h3>
+  <ul class="membros" role="list">
+    <li class="membro" data-area="territorial" data-nivel="supervisao">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/tatiane-checchia.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Tatiane Checchia</span><span class="membro__cargo">Supervisora territorial</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+    <li class="membro" data-area="territorial" data-nivel="residencia">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/acquila-blanche.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Ácquila Blanche</span><span class="membro__cargo">Residente territorial</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+  </ul>
+</section>
+<section class="coluna coluna--cartografica" aria-labelledby="col-cartografica">
+  <h3 class="coluna__titulo" id="col-cartografica"><svg class="icone" aria-hidden="true"><use href="#i-mapa"/></svg>Cartográfica</h3>
+  <ul class="membros" role="list">
+    <li class="membro" data-area="cartografica" data-nivel="supervisao">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/livia-ribeiro.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Lívia Ribeiro</span><span class="membro__cargo">Supervisora de cartografia</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+    <li class="membro" data-area="cartografica" data-nivel="residencia">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/yasmim-oliveira.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Yasmim Oliveira</span><span class="membro__cargo">Residente de cartografia</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+  </ul>
+</section>
+            </div>
+          </div>
+          <div class="nivel nivel--apoio">
+            <p class="nivel__titulo">Formação e apoio técnico</p>
+            <ul class="membros" role="list">
+              <li class="membro" data-area="territorial" data-nivel="apoio">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/andre-vinicius.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">André Vinícius</span><span class="membro__cargo">Especializando da área territorial</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+<li class="membro" data-area="cartografica" data-nivel="apoio">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/alexandre-costa.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Alexandre Costa</span><span class="membro__cargo">Especializando em cartografia</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+<li class="membro" data-area="social" data-nivel="apoio">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/cleiton-henrique.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Cleiton Henrique</span><span class="membro__cargo">Especializando em Ciências Sociais</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+<li class="membro" data-area="juridica" data-nivel="apoio">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/ico-ribeiro.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Ico Ribeiro</span><span class="membro__cargo">Especializando em Direito</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+<li class="membro" data-area="territorial" data-nivel="apoio">
+  <button class="membro__botao" type="button" aria-haspopup="dialog">
+    <span class="membro__foto"><img src="assets/img/equipe/francisco-junior.png" alt="" width="79" height="79" loading="lazy"></span>
+    <span class="membro__caixa"><span class="membro__nome">Francisco Junior</span><span class="membro__cargo">Iniciação científica em Geografia</span></span>
+  </button>
+  <div class="membro__perfil"><p>Função registrada no organograma do portfólio institucional de 2026.</p></div>
+</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ ATIVIDADES
+         Para acrescentar um registro: copie um <li class="evento"> dentro do mês certo. -->
+    <section class="secao" id="atividades" aria-labelledby="atividades-titulo">
+      <div class="container">
+        <div class="cabeca" data-revelar>
+          <p class="sobretitulo">Nossa atuação &amp; rede mobilizada</p>
+          <h2 id="atividades-titulo">O que fizemos até aqui</h2>
+          <p class="cabeca__lead">O portfólio registra capacitação interna, reuniões presenciais e on-line e a formalização da equipe.</p>
+        </div>
+        <ul class="pilares" role="list">
+          <li data-revelar data-num="01"><h3>Capacitação interna</h3><p>Alinhamento técnico e formação contínua antes do trabalho de campo.</p></li>
+          <li data-revelar data-num="02"><h3>Articulação híbrida</h3><p>Reuniões presenciais e on-line para consolidar a rede institucional.</p></li>
+          <li data-revelar data-num="03"><h3>Identidade institucional</h3><p>Equipe formalizada para assistência técnica e mediação.</p></li>
+        </ul>
+        <div class="linha-tempo linha-tempo-unir">
+          <section class="mes" data-revelar><h3 class="mes__titulo">2022</h3><p><strong>Convite do TJRO</strong></p><p>O Ofício CGJ nº 519/2022 convidou a UNIR a compor o Comitê Estadual Interinstitucional.</p></section>
+          <section class="mes" data-revelar><h3 class="mes__titulo">2022</h3><p><strong>Integração ao Comitê</strong></p><p>O Ato Conjunto nº 025/2022-PR-CGJ marcou o ingresso permanente da UNIR como membro institucional.</p></section>
+          <section class="mes" data-revelar><h3 class="mes__titulo">2023</h3><p><strong>Comissão da UNIR</strong></p><p>A Reitoria criou a Comissão de Regularização Fundiária pela Portaria nº 146/2023/GR/UNIR.</p></section>
+          <section class="mes" data-revelar><h3 class="mes__titulo">2025–2026</h3><p><strong>Clínica</strong></p><p>Integração de pesquisa, extensão, cartografia, assistência técnica e mediação.</p></section>
+        </div>
+        <article class="cartao trajetoria" data-revelar>
+          <h3>Trabalho técnico em Bom Futuro e no 5º BEC</h3>
+          <p>A trajetória anterior reúne cerca de mil lotes analisados nos distritos de Bom Futuro, em Ariquemes, e 5º BEC, em Machadinho d’Oeste. O trabalho incluiu diagnóstico urbano, aerofotogrametria com VANT, cartografia submétrica e capacitação de servidores para regularização fundiária urbana.</p>
+        </article>
+        <div class="bastidores">
+          <h3 class="bastidores__titulo" data-revelar>Bastidores</h3>
+          <ul class="galeria galeria--unica" role="list">
+            <li data-revelar><figure><a href="assets/img/equipe-reunida.png"><img src="assets/img/equipe-reunida.png" alt="Integrantes da clínica reunidos para uma fotografia de grupo." width="725" height="408" loading="lazy"></a><figcaption>Equipe da CJS/UNIR. Fonte: portfólio institucional, p. 8.</figcaption></figure></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ GLOSSÁRIO -->
+    <section class="secao secao--areia" id="glossario" aria-labelledby="glossario-titulo">
+      <div class="container">
+        <div class="cabeca cabeca--com-busca" data-revelar>
+          <div>
+            <p class="sobretitulo">Sem juridiquês</p>
+            <h2 id="glossario-titulo">Glossário fundiário</h2>
+            <p class="cabeca__lead">Palavras que aparecem em todo conflito de terra, explicadas em poucas linhas.</p>
+          </div>
+          <div class="busca" hidden>
+            <label for="busca-termo">Buscar um termo</label>
+            <div class="busca__campo">
+              <svg class="icone" aria-hidden="true"><use href="#i-busca"/></svg>
+              <input id="busca-termo" type="search" placeholder="Ex.: matrícula, CAR, posse" autocomplete="off">
+            </div>
+            <p class="busca__status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="termos">
+          <details class="termo"><summary>Posse</summary><p>É exercer de fato algum poder de dono sobre a terra: morar, plantar, cuidar. Pode existir sem título no cartório, e a lei também a protege.</p><p class="termo__base">Código Civil, art. 1.196</p></details>
+          <details class="termo"><summary>Propriedade (domínio)</summary><p>É o direito de usar, aproveitar e dispor do imóvel. Em imóveis, quem é dono se comprova pelo registro no Cartório de Registro de Imóveis.</p><p class="termo__base">Código Civil, arts. 1.228 e 1.245</p></details>
+          <details class="termo"><summary>Matrícula</summary><p>É a “certidão de nascimento” do imóvel no cartório: um número próprio onde ficam anotadas vendas, divisões, hipotecas e outras mudanças.</p><p class="termo__base">Lei nº 6.015/1973, art. 176</p></details>
+          <details class="termo"><summary>Transcrição</summary><p>Forma de registro anterior às matrículas, usada até a Lei de Registros Públicos entrar em vigor, em 1976. Muitas cadeias dominiais antigas começam em uma transcrição.</p><p class="termo__base">Lei nº 6.015/1973</p></details>
+          <details class="termo"><summary>Cadeia dominial</summary><p>A sequência de registros que liga o dono atual ao primeiro título, de quando a terra saiu do patrimônio público. Elos faltando ou áreas que crescem de um registro para o outro são sinais de alerta.</p><p class="termo__base">Conferida em matrículas e transcrições</p></details>
+          <details class="termo"><summary>Ação possessória</summary><p>Ação judicial para proteger a posse: reintegração, quando a posse foi perdida; manutenção, quando há perturbação; interdito proibitório, quando há ameaça.</p><p class="termo__base">Código de Processo Civil, arts. 554 a 568</p></details>
+          <details class="termo"><summary>Comissão de Soluções Fundiárias</summary><p>Estrutura dos tribunais para conflitos coletivos de terra. Faz visitas técnicas, conduz reuniões entre as partes e busca soluções consensuais antes de despejos e reintegrações de posse.</p><p class="termo__base">Resolução CNJ nº 510/2023</p></details>
+          <details class="termo"><summary>CAR (Cadastro Ambiental Rural)</summary><p>Registro eletrônico obrigatório dos imóveis rurais, feito pelo próprio interessado, com finalidade ambiental. Não é título de posse nem de propriedade.</p><p class="termo__base">Lei nº 12.651/2012, art. 29</p></details>
+          <details class="termo"><summary>SIGEF</summary><p>Sistema de Gestão Fundiária do Incra, onde se certifica o georreferenciamento de imóveis rurais. A certificação atesta que o polígono não se sobrepõe a outros já certificados; ela não dá a propriedade.</p><p class="termo__base">Lei nº 6.015/1973, art. 176, § 5º</p></details>
+          <details class="termo"><summary>Georreferenciamento</summary><p>Descrição dos limites de um imóvel por coordenadas, com a precisão exigida pela norma técnica do Incra. É o que permite comparar os documentos com o terreno.</p><p class="termo__base">Lei nº 10.267/2001</p></details>
+          <details class="termo"><summary>Colocação</summary><p>Unidade tradicional de moradia e trabalho no seringal: a casa da família extrativista e as estradas de seringa e áreas de coleta ao redor.</p><p class="termo__base">Uso tradicional nos seringais do Acre</p></details>
+          <details class="termo"><summary>APP (Área de Preservação Permanente)</summary><p>Área protegida por lei, como as margens de rios, que serve para proteger a água, o solo e a biodiversidade. A ocupação dessas áreas segue regras próprias.</p><p class="termo__base">Lei nº 12.651/2012, art. 3º, II</p></details>
+          <details class="termo"><summary>Reurb</summary><p>Regularização Fundiária Urbana: medidas jurídicas, urbanísticas, ambientais e sociais para incorporar núcleos urbanos informais à cidade e titular seus ocupantes.</p><p class="termo__base">Lei nº 13.465/2017</p></details>
+          <details class="termo"><summary>Usucapião</summary><p>Forma de adquirir a propriedade pela posse prolongada, contínua e sem oposição, pelo prazo e nas condições que a lei define para cada caso.</p><p class="termo__base">Código Civil, arts. 1.238 a 1.244</p></details>
+          <details class="termo"><summary>Visita técnica</summary><p>Ida da Comissão de Soluções Fundiárias à área do conflito para conhecer o lugar e ouvir as pessoas antes das audiências. Não se confunde com a inspeção judicial.</p><p class="termo__base">Resolução CNJ nº 510/2023, arts. 9º a 12</p></details>
+        </div>
+        <p class="glossario__vazio" hidden>Nenhum termo encontrado. Tente outra palavra.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ DOCUMENTOS -->
+    <section class="secao secao--areia" id="documentos" aria-labelledby="documentos-titulo">
+      <div class="container">
+        <div class="cabeca" data-revelar>
+          <p class="sobretitulo">Publicações</p>
+          <h2 id="documentos-titulo">Documentos e materiais</h2>
+          <p class="cabeca__lead">Consulte o material institucional sobre a clínica, a equipe e sua atuação.</p>
+        </div>
+        <div class="cartoes-tres">
+          <article class="cartao" data-revelar>
+            <p class="cartao__rotulo">Material institucional · PDF</p>
+            <h3>Portfólio da CJS/UNIR</h3>
+            <p>Apresentação da clínica, trajetória, organograma e síntese da análise territorial.</p>
+            <a class="link-externo" href="documentos/portfolio-cjs-unir.pdf">Abrir portfólio</a>
+          </article>
+          <article class="cartao" data-revelar>
+            <p class="cartao__rotulo">Produção técnica</p>
+            <h3>Relatórios e notas técnicas</h3>
+            <p>A seção receberá os materiais técnicos disponibilizados pela clínica.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ REDE -->
+    <section class="secao" id="rede" aria-labelledby="rede-titulo">
+      <div class="container rede__grade">
+        <div class="rede__texto" data-revelar>
+          <p class="sobretitulo">Rede de clínicas</p>
+          <h2 id="rede-titulo">Parte de uma rede na Amazônia Legal</h2>
+          <p>A rede do Programa Mais Justiça Socioambiental tem clínicas ativas em cinco estados e, em outros quatro, uma clínica a ser implementada. Cada núcleo funciona em uma universidade federal e apoia a comissão de soluções fundiárias do tribunal do seu estado.</p>
+          <div class="rede__listas">
+            <div>
+              <h3><span class="legenda legenda--ativa" aria-hidden="true"></span>Clínicas ativas</h3>
+              <ul role="list">
+                <li><strong>Acre</strong> · <a href="https://mjsalodh.github.io/odh-ufac-mjsal/">UFAC</a></li>
+                <li><strong>Amapá</strong> · UNIFAP</li>
+                <li><strong>Amazonas</strong> · UFAM</li>
+                <li><strong>Pará</strong> · UFPA, coordenação da rede</li>
+                <li><strong>Rondônia</strong> · UNIR <span class="rede__nos">este núcleo</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3><span class="legenda legenda--implantacao" aria-hidden="true"></span>A ser implementada</h3>
+              <ul role="list">
+                <li>Maranhão</li>
+                <li>Mato Grosso</li>
+                <li>Roraima</li>
+                <li>Tocantins</li>
+              </ul>
+            </div>
+          </div>
+          <a class="link-externo" href="https://multivercidades.ufpa.br/" target="_blank" rel="noopener">Site da rede MultiverCidades (UFPA)<svg class="icone" aria-hidden="true"><use href="#i-externo"/></svg><span class="visualmente-oculto"> (abre em nova aba)</span></a>
+        </div>
+        <figure class="rede__mapa" data-revelar>
+          <svg class="mapa-rede" viewBox="-2 -2 457 347" role="img" aria-labelledby="mapa-rede-titulo mapa-rede-desc">
+            <title id="mapa-rede-titulo">Mapa do Brasil com os estados da rede de clínicas</title>
+            <desc id="mapa-rede-desc">Clínicas ativas no Acre, Amapá, Amazonas, Pará e Rondônia. Clínicas a serem implementadas no Maranhão, Mato Grosso, Roraima e Tocantins.</desc>
+            <defs><pattern id="hachura" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#F6E3C3"/><rect width="4" height="9" fill="#D08F33"/></pattern></defs>
+            <g><path class="uf" d="M455 200L460 196L460 193L458 187L460 185L463 177L458 175L456 167L455 154L451 150L453 141L453 139L451 138L451 134L449 132L450 130L449 129L451 124L443 121L444 124L441 127L439 128L438 130L434 130L428 141L429 145L428 149L430 155L430 157L426 161L426 163L427 167L430 171L428 175L428 176L421 178L418 176L413 177L410 182L406 183L405 185L403 185L394 189L393 196L387 207L390 214L389 223L387 226L388 227L388 225L392 223L395 228L394 230L396 232L401 234L406 230L409 229L412 230L418 222L419 219L416 217L417 214L422 211L424 214L428 213L430 216L437 212L443 211L444 208L447 207L449 204L454 200L455 200Z"/><path class="uf" d="M463 122L451 123L451 126L449 129L450 130L449 132L451 134L451 138L453 139L451 150L455 154L456 167L457 173L458 175L463 177L461 184L472 185L475 186L475 188L482 192L486 188L488 184L486 182L484 179L486 177L486 176L488 169L493 164L500 151L505 150L494 142L488 134L486 134L478 127L469 122L463 122Z"/><path class="uf" d="M515 171L518 170L519 172L522 173L526 172L533 174L536 173L532 159L528 154L522 153L512 153L509 151L506 151L505 150L500 151L493 164L491 167L489 167L487 170L493 173L498 170L498 169L505 166L506 168L503 170L502 176L504 176L506 178L508 176L509 177L510 176L512 180L515 177L515 174L516 175L515 171Z"/><path class="uf" d="M494 192L505 184L508 186L508 186L506 189L506 191L503 193L506 194L506 196L509 198L513 195L513 193L516 193L516 191L522 191L528 189L528 187L532 185L537 188L538 182L536 173L533 174L526 172L522 173L519 172L518 170L516 170L514 172L516 175L515 174L514 176L515 177L512 180L510 176L509 177L508 176L506 178L504 176L502 176L503 170L506 168L505 166L498 169L498 170L493 173L491 173L488 171L487 171L487 172L486 176L486 177L484 179L486 182L488 184L485 189L487 190L490 189L491 192L494 192Z"/><path class="uf" d="M450 204L450 204L452 204L455 205L457 209L459 210L457 214L459 214L463 213L464 208L468 208L469 205L472 205L472 203L476 201L478 204L484 205L486 208L488 205L488 208L491 208L492 212L498 206L499 208L502 208L508 213L510 212L514 212L523 206L525 207L528 205L533 206L537 193L538 189L534 186L532 185L528 187L528 189L522 191L516 191L516 193L513 193L513 195L508 198L506 196L506 194L503 193L506 191L506 188L508 186L505 184L502 185L494 192L491 192L490 189L487 190L485 189L482 192L475 188L475 186L472 185L461 184L458 187L459 189L459 190L460 192L460 196L450 204ZM570 136L570 136L570 136L570 136Z"/><path class="uf" d="M498 206L492 212L492 214L508 221L510 224L513 225L514 227L516 228L533 206L528 205L525 207L523 206L514 212L510 212L509 213L502 208L499 208L498 206Z"/><path class="uf" d="M509 223L509 222L504 219L496 215L494 216L495 220L498 222L498 226L497 227L497 231L495 232L492 232L492 234L495 238L495 241L497 243L502 243L510 232L516 228L514 227L513 225L509 223Z"/><path class="uf" d="M476 201L472 203L472 205L469 205L468 208L464 208L463 213L459 214L457 214L458 210L452 204L449 204L443 211L437 212L430 216L428 213L424 214L421 212L416 215L417 218L419 219L418 222L412 230L409 229L406 230L401 234L397 233L394 230L395 228L392 223L391 224L389 228L385 231L379 240L381 243L386 244L382 244L382 248L384 248L381 250L382 254L384 256L383 258L383 262L385 262L382 265L383 268L386 267L384 269L385 272L384 273L383 276L384 279L388 282L387 284L386 289L387 291L386 294L399 288L406 282L409 281L414 281L417 282L416 286L420 288L425 286L436 292L439 292L440 294L444 292L450 298L450 301L452 302L457 300L460 302L465 302L470 307L466 313L464 313L464 318L461 317L460 319L460 325L465 329L465 332L472 338L475 333L479 328L478 321L483 303L480 288L482 276L481 274L483 272L482 267L486 264L490 263L494 258L504 242L501 243L497 243L495 241L495 238L492 234L492 232L495 232L497 231L497 227L498 226L498 222L495 220L495 215L492 214L491 208L488 208L488 205L486 207L484 205L478 204L476 201Z"/><path class="uf" d="M370 333L361 340L356 337L349 338L348 337L344 339L341 342L340 340L336 342L333 341L329 342L326 348L322 351L322 353L320 354L321 355L319 357L320 362L327 358L333 360L339 359L343 360L342 362L344 365L347 363L348 367L349 363L356 363L357 361L359 363L360 361L361 362L362 360L365 361L367 360L370 363L370 367L372 370L370 373L373 380L377 380L380 381L378 386L379 388L377 390L379 390L377 393L381 396L381 398L382 399L382 401L389 400L391 399L390 398L391 397L391 396L395 397L417 389L423 388L426 390L437 384L436 383L440 375L439 374L441 374L443 370L443 366L444 363L449 363L450 360L452 359L452 356L455 353L455 348L451 345L455 344L454 342L454 339L452 339L452 337L454 335L457 335L456 333L457 332L458 333L461 331L465 332L465 329L460 325L460 320L461 317L464 318L464 313L466 313L470 307L465 302L460 302L458 300L450 301L450 298L444 292L440 294L439 292L436 292L425 286L420 288L416 286L417 282L414 281L409 281L406 282L399 288L386 295L385 294L387 292L387 290L383 290L380 287L379 288L380 292L374 292L374 295L376 296L374 299L375 300L376 303L372 304L369 307L367 312L370 314L372 318L367 323L366 325L370 327L369 330L370 333Z"/><path class="uf" d="M452 359L449 363L444 363L443 366L444 367L442 371L444 372L444 376L455 379L458 373L462 369L466 360L471 353L472 338L463 332L456 333L457 335L454 335L452 339L454 339L454 342L455 344L451 345L455 348L455 353L452 356L452 359Z"/><path class="uf" d="M410 400L403 402L402 405L404 407L407 406L404 405L405 403L408 402L411 403L416 401L417 401L420 403L423 402L425 402L424 401L424 400L424 399L426 398L427 399L426 402L440 402L442 399L441 398L441 396L445 392L455 388L453 382L455 379L444 376L444 372L442 371L441 374L439 374L440 375L436 383L437 384L426 390L423 388L417 389L403 394L405 397L409 396L412 398L410 400ZM411 404L410 405L413 405L411 404ZM414 404L419 403L414 403L414 404ZM424 400L424 399L424 400L424 400Z"/><path class="uf" d="M378 386L380 381L377 380L373 380L370 373L372 370L370 367L370 363L367 360L365 361L362 360L361 362L360 361L359 363L357 361L356 363L349 363L348 367L347 363L346 363L344 365L343 364L343 360L333 360L327 358L320 361L318 364L315 366L312 370L311 374L308 376L308 379L305 382L305 384L301 390L291 397L298 396L303 398L305 396L310 398L316 398L321 399L322 402L333 401L334 403L338 405L339 412L338 414L344 421L342 425L352 426L353 426L352 431L357 430L358 433L360 433L359 434L361 432L362 430L376 419L382 416L384 416L387 413L395 414L395 411L402 407L404 407L402 405L403 402L410 400L412 398L409 396L405 397L403 394L395 397L391 396L391 397L390 398L391 399L389 400L382 401L382 399L381 398L381 396L377 393L379 390L377 390L379 388L378 386ZM397 416L397 413L396 412L394 415L397 416Z"/><path class="uf" d="M352 426L342 425L344 421L338 414L339 412L338 405L334 403L333 401L322 402L321 399L316 398L310 398L305 396L303 398L293 396L285 401L282 407L279 409L278 416L275 418L276 421L274 432L271 436L271 438L274 439L278 437L281 439L281 443L285 448L289 447L291 449L296 449L304 450L308 452L313 452L314 454L316 453L316 450L317 448L323 447L326 444L329 446L330 444L334 444L339 447L344 444L352 444L354 439L360 433L358 433L357 430L352 431L353 426L352 426ZM284 435L284 435L284 435L284 435ZM288 406L288 406L288 406L288 406Z"/><path class="uf" d="M304 450L284 447L283 454L284 457L281 460L286 461L288 459L288 461L292 459L293 461L295 460L297 462L303 461L308 465L311 465L315 467L321 471L326 478L336 479L337 480L334 482L334 487L331 488L331 489L332 491L332 489L334 488L337 490L342 485L350 479L352 470L355 464L352 462L354 460L352 459L351 453L353 447L352 444L344 444L339 447L334 444L330 444L329 446L326 444L323 447L317 448L316 450L316 453L314 454L313 452L308 452L304 450Z"/><path class="uf" d="M273 522L283 529L285 534L290 536L296 533L296 530L298 529L297 532L298 535L296 539L295 540L293 538L291 539L290 541L287 543L287 548L286 550L288 552L298 543L302 532L305 530L304 528L305 527L303 528L304 526L303 524L306 523L307 518L311 517L311 516L314 515L313 512L314 512L314 508L316 509L316 506L318 505L316 504L316 500L321 506L321 504L324 504L325 502L325 506L324 506L325 504L323 505L323 510L320 512L320 514L317 514L316 520L314 520L308 526L305 525L306 527L305 529L321 517L328 507L337 490L334 488L332 489L332 491L331 489L334 487L334 482L337 480L336 479L326 478L321 471L315 467L311 465L308 465L303 461L297 462L295 460L293 461L292 459L288 461L288 459L284 461L281 460L275 464L268 465L266 469L265 469L265 469L263 470L255 475L256 478L254 477L254 478L248 483L246 487L244 487L241 492L231 502L232 504L236 504L238 501L241 501L252 510L252 514L258 511L262 517L271 520L273 522Z"/><path class="uf" d="M292 333L280 332L281 329L283 328L283 322L278 328L275 328L272 326L264 328L252 321L246 323L242 323L238 329L233 331L230 329L229 326L228 327L231 335L233 336L231 336L228 345L229 347L228 347L224 357L227 360L223 364L225 367L226 370L227 370L226 373L228 374L226 390L241 392L247 390L249 392L254 392L257 397L257 403L259 408L258 409L260 415L261 416L267 416L270 414L273 415L275 417L277 416L279 409L282 407L284 402L301 390L305 384L305 382L308 379L308 376L311 374L312 370L315 366L319 364L320 362L319 357L321 355L319 351L305 346L299 342L294 342L293 340L296 337L292 338L291 334L292 333Z"/><path class="uf" d="M356 306L357 298L368 298L369 301L368 305L376 303L375 300L374 299L376 296L374 295L374 292L380 292L379 288L380 287L383 290L386 290L387 288L387 284L388 282L384 279L383 274L385 272L384 269L386 267L383 268L382 265L385 262L382 263L381 261L381 263L377 263L370 267L368 267L365 265L364 270L362 268L359 267L358 268L358 265L354 267L353 265L352 268L352 264L348 261L347 263L345 260L343 262L342 267L329 261L331 255L329 256L325 263L325 268L321 274L322 278L320 281L318 290L312 292L308 302L303 304L302 306L297 309L298 312L292 317L291 322L289 328L292 332L291 334L291 337L296 338L293 340L294 342L300 342L302 344L318 351L322 354L322 351L326 348L329 342L333 341L336 342L340 340L341 342L344 339L348 337L349 338L356 337L361 340L364 338L370 333L369 330L370 327L366 325L367 323L372 318L370 314L367 312L369 306L356 306Z"/><path class="uf" d="M356 306L369 306L368 304L369 299L368 298L357 298L356 306Z"/><path class="uf uf--ativo uf--nucleo" d="M163 263L170 266L173 271L185 270L189 273L193 270L195 264L197 262L198 259L201 254L197 247L197 244L200 241L198 238L194 237L192 235L178 235L179 227L177 224L178 220L177 218L178 216L176 213L179 207L176 204L174 204L172 206L170 205L169 202L167 202L167 199L164 199L160 194L150 194L148 198L145 198L146 202L143 204L143 207L133 208L132 212L129 214L128 211L125 212L125 214L123 214L120 216L118 214L113 214L111 216L107 218L107 219L110 220L119 218L123 219L126 217L127 219L127 225L126 230L128 235L126 239L127 242L128 243L128 246L130 245L131 249L133 250L134 251L135 251L135 252L138 252L138 254L141 256L145 257L147 255L154 259L157 258L158 261L161 263L163 263Z"><title>Rondônia: clínica ativa (este núcleo)</title></path><path class="uf uf--ativo" d="M109 221L82 208L63 192L29 188L12 182L14 184L10 185L11 186L10 187L14 191L13 193L15 194L16 199L19 200L19 202L24 207L24 210L20 213L32 214L33 218L35 219L34 222L47 221L57 214L56 216L56 218L55 219L55 236L57 235L60 236L64 234L72 234L80 235L81 238L83 237L87 235L90 231L92 230L94 232L98 227L104 225L109 221Z"><title>Acre: clínica ativa</title></path><path class="uf uf--ativo" d="M223 185L219 176L222 173L247 117L246 116L247 115L251 111L243 113L242 113L242 111L238 109L236 106L234 107L226 102L225 98L223 100L221 99L220 95L216 92L216 89L214 88L213 79L198 79L193 89L194 93L190 95L186 90L182 90L179 92L177 95L177 102L179 105L177 103L173 102L171 98L165 94L165 92L168 91L169 87L164 76L165 68L161 60L162 56L153 52L149 55L144 56L144 59L140 63L139 61L135 65L134 65L131 67L130 67L129 69L127 70L125 73L124 73L123 73L124 70L123 69L113 72L106 66L103 66L103 59L100 57L99 52L96 54L94 54L92 57L88 55L87 57L89 59L70 58L66 59L66 68L74 68L76 74L72 74L71 72L66 75L63 75L63 85L69 90L69 93L72 99L64 143L62 142L61 143L59 140L54 140L51 144L38 145L26 154L23 162L20 166L22 173L15 177L12 182L29 188L63 192L82 208L107 219L111 216L113 214L118 214L120 216L123 214L125 214L125 212L128 211L129 214L132 212L133 208L143 207L143 204L146 202L145 198L148 198L150 194L160 194L164 199L167 199L167 202L169 202L170 205L172 206L175 203L177 205L219 205L221 204L220 204L221 196L220 191L223 188L223 185Z"><title>Amazonas: clínica ativa</title></path><path class="uf uf--implantacao" d="M134 24L143 36L142 40L144 44L144 48L153 49L154 53L156 52L158 55L162 56L161 60L165 68L164 76L169 87L168 91L165 92L165 94L171 98L173 102L177 103L179 105L177 102L177 95L179 92L182 90L186 90L190 95L194 93L193 89L198 79L213 79L213 64L208 63L205 59L203 58L202 52L200 50L199 45L199 40L201 36L200 33L205 28L202 25L202 21L196 20L198 17L199 12L197 10L189 10L190 14L189 16L186 17L185 20L181 20L181 20L178 22L177 24L175 24L172 26L172 25L170 26L166 24L164 27L161 27L162 31L160 31L159 32L155 29L155 28L152 27L151 29L149 27L145 29L142 25L137 26L134 24Z"><title>Roraima: clínica a ser implementada</title></path><path class="uf uf--ativo" d="M350 157L366 146L369 139L372 136L373 132L378 125L378 123L379 122L378 120L381 118L381 115L383 113L384 108L383 107L385 106L385 105L385 100L386 98L386 97L384 97L384 95L383 96L382 97L381 97L381 95L378 96L379 94L378 94L376 95L375 93L374 95L374 92L373 94L372 92L371 93L369 91L368 92L367 91L367 92L366 91L365 92L364 90L362 92L362 90L359 92L356 95L354 95L353 93L355 86L348 86L344 84L342 85L341 84L342 82L337 81L340 78L331 78L333 75L330 73L327 74L324 80L316 85L310 94L310 97L305 100L300 97L301 95L299 94L299 91L297 90L297 87L294 85L290 77L291 73L287 70L287 66L285 66L285 64L278 62L274 58L269 58L269 52L266 47L261 48L261 49L256 49L253 48L250 51L254 54L254 56L252 57L246 56L239 56L238 54L234 55L232 59L226 60L225 62L221 61L220 62L218 62L219 65L216 65L214 66L213 66L214 88L216 89L216 92L220 95L220 97L223 100L225 98L226 102L234 107L236 106L238 109L242 111L242 113L243 113L251 111L247 115L246 116L247 117L222 173L219 176L220 179L223 182L230 197L230 200L231 204L236 207L238 210L241 211L242 213L330 219L333 212L339 206L344 197L344 191L341 188L344 183L344 179L351 175L353 171L355 171L354 168L356 167L356 162L358 160L355 158L350 157ZM338 80L338 80L337 80L338 80ZM340 81L340 81L340 81L340 81ZM338 80L339 80L338 79L338 80ZM348 86L348 85L347 86L348 86ZM383 97L383 96L382 96L383 97Z"><title>Pará: clínica ativa</title></path><path class="uf uf--ativo" d="M324 53L319 39L318 29L317 28L316 24L311 20L311 26L302 39L298 48L294 52L289 52L290 51L288 50L285 51L283 50L277 52L270 50L269 48L267 49L269 52L269 58L274 58L278 62L285 64L285 66L287 66L287 70L291 73L290 77L294 85L297 87L297 90L299 91L299 94L301 95L300 97L305 100L310 97L310 94L316 85L324 80L327 74L332 72L335 69L334 59L331 58L327 58L324 53ZM327 52L326 54L327 53L327 52ZM327 53L326 55L327 57L329 56L327 53Z"><title>Amapá: clínica ativa</title></path><path class="uf uf--implantacao" d="M366 180L368 170L366 159L362 158L361 156L355 154L350 157L355 158L358 161L356 162L357 165L354 168L355 171L353 171L351 175L344 179L344 183L342 187L342 189L344 191L343 199L333 212L325 231L325 236L323 242L324 248L325 256L324 258L325 261L331 255L329 261L342 267L343 262L345 260L347 263L348 261L352 264L352 268L353 265L354 267L358 265L358 268L359 267L362 268L364 270L365 265L368 267L370 267L377 263L381 263L381 261L382 263L384 263L385 262L383 262L383 258L384 256L382 254L381 250L384 248L382 248L382 244L386 244L381 243L379 240L385 231L389 228L391 224L388 225L388 227L387 224L382 224L380 219L378 218L379 214L376 212L375 209L373 208L375 206L376 200L376 199L380 198L381 195L379 192L373 195L367 186L366 186L367 184L364 183L366 180Z"><title>Tocantins: clínica a ser implementada</title></path><path class="uf uf--implantacao" d="M363 146L350 157L355 154L362 156L362 158L367 159L368 170L366 180L364 183L367 184L366 186L367 186L373 195L379 192L380 194L380 198L376 199L376 200L375 206L373 208L375 209L376 212L379 214L378 218L380 219L382 224L387 225L389 223L390 214L387 207L393 196L394 189L403 185L405 185L406 183L410 182L413 177L418 176L421 178L428 176L428 175L430 171L427 167L426 163L426 161L430 157L430 155L428 149L429 145L428 141L434 130L438 130L443 125L443 121L437 120L436 121L423 115L421 115L421 117L420 116L418 118L417 117L419 116L419 114L412 121L410 121L413 118L414 116L410 117L408 124L406 125L405 124L405 120L409 115L408 112L405 114L407 110L406 107L404 108L404 107L403 106L405 105L402 105L402 102L401 104L398 103L396 105L395 103L396 101L394 103L395 101L394 102L392 100L392 99L391 100L390 100L391 98L389 100L389 97L388 99L387 98L385 100L385 106L383 107L384 108L383 113L381 115L381 118L378 120L379 122L373 132L372 136L369 139L365 146L363 146ZM407 120L406 122L406 125L407 124L407 120ZM393 100L393 99L393 99L393 100ZM402 101L400 101L400 102L402 101ZM404 104L403 103L403 104L404 104ZM391 100L391 100L391 99L391 100ZM420 116L419 116L420 116L420 116L420 116Z"><title>Maranhão: clínica a ser implementada</title></path><path class="uf uf--implantacao" d="M330 219L242 213L241 211L238 210L236 207L231 204L230 200L230 197L224 185L220 191L221 196L220 204L221 204L219 205L177 205L179 207L176 213L178 216L177 218L178 220L177 224L179 227L178 235L192 235L194 237L198 238L200 240L197 244L197 246L201 254L198 259L197 262L195 264L193 270L189 273L193 277L192 278L192 281L195 286L195 292L191 292L195 298L196 309L221 309L219 316L220 321L225 326L227 325L229 326L230 329L233 331L238 329L242 323L246 323L250 321L264 328L272 326L275 328L278 328L283 322L283 328L281 329L280 332L282 333L292 333L290 329L290 323L292 317L298 312L297 309L302 306L303 304L308 302L312 292L318 290L320 281L322 278L321 274L325 268L326 261L324 258L325 256L324 248L323 242L325 236L325 231L330 219Z"><title>Mato Grosso: clínica a ser implementada</title></path></g>
+            <g aria-hidden="true"><text class="sigla sigla--ativo" x="152" y="238" text-anchor="middle">RO</text><text class="sigla sigla--ativo" x="54" y="214" text-anchor="middle">AC</text><text class="sigla sigla--ativo" x="154" y="134" text-anchor="middle">AM</text><text class="sigla sigla--implantacao" x="182" y="62" text-anchor="middle">RR</text><text class="sigla sigla--ativo" x="306" y="139" text-anchor="middle">PA</text><text class="sigla sigla--ativo" x="306" y="66" text-anchor="middle">AP</text><text class="sigla sigla--implantacao" x="355" y="218" text-anchor="middle">TO</text><text class="sigla sigla--implantacao" x="397" y="167" text-anchor="middle">MA</text><text class="sigla sigla--implantacao" x="261" y="265" text-anchor="middle">MT</text></g>
+          </svg>
+          <figcaption>Estados da rede de clínicas. Base: malha estadual do IBGE.</figcaption>
+        </figure>
+      </div>
+
+      <div class="container">
+        <div class="parceiros" data-revelar>
+          <p class="parceiros__titulo">Realização e apoio</p>
+          <ul class="parceiros__lista" role="list">
+            <li><img class="instituicoes" src="assets/img/parceiros/instituicoes.png" alt="Fundo de Defesa de Direitos Difusos, Ministério da Justiça e Segurança Pública, UNIR, MultiverCidades da Amazônia e Programa Mais Justiça Socioambiental" width="888" height="89" loading="lazy"></li>
+          </ul>
+          <p class="parceiros__nota">A rede mobilizada em Rondônia inclui TJRO e CRSF, CGJ e Comitê Estadual, INCRA, SPU, Ministério Público, Defensoria Pública, Estado, municípios, cartórios e comunidades.</p>
+          <p class="parceiros__nota">Programa Mais Justiça Socioambiental na Amazônia Legal, parceria entre SAJU/MJSP, CNJ e UFPA, com recursos do FDD.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CONTATO -->
+    <section class="secao secao--escura secao--contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="container">
+        <div class="cabeca" data-revelar>
+          <p class="sobretitulo">Contato</p>
+          <h2 id="contato-titulo">Fale com o núcleo</h2>
+          <p class="cabeca__lead">Os canais próprios da clínica serão incluídos quando forem divulgados pela equipe.</p>
+        </div>
+        <ul class="contatos" role="list">
+          <li data-revelar>
+            <div class="contato">
+              <svg class="icone" aria-hidden="true"><use href="#i-predio"/></svg>
+              <span class="contato__tipo">Vínculo institucional</span>
+              <span class="contato__valor">Universidade Federal de Rondônia · Núcleo Rondônia</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================ RODAPÉ -->
+  <footer class="rodape">
+    <div class="container rodape__grade">
+      <div class="rodape__marca">
+        <img src="assets/img/logo.png" alt="" width="72" height="72" loading="lazy">
+        <p><strong>Clínica Justiça Socioambiental · CJS/UNIR</strong><br>Núcleo Rondônia do Programa Mais Justiça Socioambiental na Amazônia Legal.</p>
+      </div>
+      <nav class="rodape__links" aria-label="Rodapé">
+        <ul role="list">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#casos">Casos</a></li>
+          <li><a href="#equipe">Participantes</a></li>
+          <li><a href="#atividades">Atividades</a></li>
+          <li><a href="#documentos">Documentos</a></li>
+          <li><a href="#glossario">Glossário</a></li>
+          <li><a href="#rede">Rede</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="rodape__notas">
+        <p>Este site não usa cookies nem rastreadores. O material institucional e as imagens são provenientes do portfólio da clínica.</p>
+        <p>Informações institucionais de 2026.</p>
+      </div>
+    </div>
+  <a class="voltar-topo" href="#inicio" aria-label="Voltar ao topo"><svg class="icone" aria-hidden="true"><use href="#i-seta-cima"/></svg></a>
+  </footer>
+
+
+  <!-- Janela de detalhes de cada integrante (preenchida pelo main.js) -->
+  <dialog class="perfil" id="perfil" aria-labelledby="perfil-nome">
+    <div class="perfil__caixa">
+      <button class="perfil__fechar" type="button" aria-label="Fechar">
+        <svg class="icone" aria-hidden="true"><use href="#i-fechar"/></svg>
+      </button>
+      <div class="perfil__lado">
+        <span class="perfil__moldura"><img class="perfil__foto" src="data:," alt="" width="400" height="400"></span>
+        <p class="perfil__cargo"></p>
+      </div>
+      <div class="perfil__conteudo">
+        <h2 id="perfil-nome">Perfil</h2>
+        <div class="perfil__corpo"></div>
+        <div class="perfil__nav">
+          <button type="button" data-ir="-1"><svg class="icone" aria-hidden="true"><use href="#i-esq"/></svg>Anterior</button>
+          <span class="perfil__contagem"></span>
+          <button type="button" data-ir="1">Próximo<svg class="icone" aria-hidden="true"><use href="#i-dir"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Foto ampliada da galeria -->
+  <dialog class="ampliar" id="ampliar" aria-label="Imagem ampliada">
+    <button class="perfil__fechar" type="button" aria-label="Fechar">
+      <svg class="icone" aria-hidden="true"><use href="#i-fechar"/></svg>
+    </button>
+    <figure>
+      <img src="data:," alt="" width="1200" height="900">
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+</body>
+</html>
+
+
